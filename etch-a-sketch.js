@@ -1,28 +1,32 @@
 const WIDTH = 960;
-const GAP = 2;
+const GAP = 0;
 
 
 const container = document.querySelector(".container");
-container.style.gap = `${GAP}px`;
+
 container.style.width = `${WIDTH}px`;
 let gridSize;
 let size;
-let gap;
 
 function buildGridSquare() {
 
     const square = document.createElement("div");
     square.style.width = `${size}px`;
     square.style.height = `${size}px`;
+    square.style.backgroundColor = getRandomRgbValue();
     return square;
     
 }
 
 function calculateDivSize() {
     const gapTotalSize = (gridSize)*GAP;
-    const totalBoxSize = Math.floor((WIDTH - gapTotalSize) / gridSize);
+    const totalBoxSize = (WIDTH - gapTotalSize) / gridSize
 
     return totalBoxSize;
+}
+
+function getRandomRgbValue() {
+    return `rgb(${Math.random() * 255 + 1},${Math.random() * 255 + 1},${Math.random() * 255 + 1})`;
 }
 
 function buildGrid() {
@@ -45,6 +49,7 @@ function buildGrid() {
 document.querySelector("button").addEventListener("click", () => {
     container.innerHTML = "";
     buildGrid();
+    
 });
 
 
