@@ -7,6 +7,8 @@ const container = document.querySelector(".container");
 container.style.width = `${WIDTH}px`;
 let gridSize;
 let size;
+let opacity = 0;
+let gridCreationCounter = 0;
 
 function buildGridSquare() {
 
@@ -14,6 +16,7 @@ function buildGridSquare() {
     square.style.width = `${size}px`;
     square.style.height = `${size}px`;
     square.style.backgroundColor = getRandomRgbValue();
+    square.style.opacity = opacity;
     return square;
     
 }
@@ -43,6 +46,11 @@ function buildGrid() {
         for(let j = 0; j < gridSize; j++) {
             container.append(buildGridSquare());
         }
+    }
+
+    if(gridCreationCounter <= 10) {
+        gridCreationCounter++;
+        opacity = gridCreationCounter/10;
     }
 }
 
